@@ -1,0 +1,6 @@
+# JEE Main 2027 Mock Test Score & Accuracy Analyzer
+
+User-agent: *
+Allow: /
+
+Sitemap: https://jeeneetarchive.vercel.app/sitemap.xml

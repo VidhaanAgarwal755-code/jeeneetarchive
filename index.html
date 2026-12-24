@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEE Main 2027 Mock Test Score &amp; Accuracy Analyzer (Free)</title>
+<meta name="description" content="Free JEE Main 2027 mock test analyzer: enter correct and incorrect answers per subject to see your score out of 300, accuracy and negative marks.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="YOUR_CODE" />
+<link rel="canonical" href="https://jeeneetarchive.vercel.app/">
+<meta name="theme-color" content="#4338ca">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="JEE Main 2027 Score Analyzer">
+<meta property="og:title" content="JEE Main 2027 Mock Test Score &amp; Accuracy Analyzer">
+<meta property="og:description" content="Check your JEE Main mock test score out of 300, subject-wise accuracy and marks lost to negative marking in seconds. Free, no sign-up.">
+<meta property="og:url" content="https://jeeneetarchive.vercel.app/">
+<!-- Social platforms need an absolute image URL; og-image.png sits next to this file. -->
+<meta property="og:image" content="https://jeeneetarchive.vercel.app/og-image.png">
+<meta property="og:image:secure_url" content="https://jeeneetarchive.vercel.app/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JEE Main 2027 Mock Test Score and Accuracy Analyzer showing a sample result of 166 out of 300 with Physics, Chemistry and Mathematics scores">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JEE Main 2027 Mock Test Score &amp; Accuracy Analyzer">
+<meta name="twitter:description" content="Check your JEE Main mock test score out of 300, subject-wise accuracy and marks lost to negative marking in seconds.">
+<meta name="twitter:image" content="https://jeeneetarchive.vercel.app/og-image.png">
+<meta name="twitter:image:alt" content="JEE Main 2027 Mock Test Score and Accuracy Analyzer showing a sample result of 166 out of 300 with Physics, Chemistry and Mathematics scores">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234338ca'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1' fill='%23fff'/%3E%3Crect x='14' y='12' width='4' height='13' rx='1' fill='%23fff'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JEE Main 2027 Mock Test Score & Accuracy Analyzer",
+  "url": "https://jeeneetarchive.vercel.app/",
+  "description": "Free calculator that turns correct and incorrect answers in Physics, Chemistry and Mathematics into a JEE Main score out of 300, with accuracy, negative marks and a performance insight.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en-IN",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" }
+}
+</script>
+
+<style>
+:root {
+  --bg: #f5f6fb;
+  --surface: #ffffff;
+  --surface-2: #f1f3f9;
+  --text: #141a2e;
+  --muted: #5a6378;
+  --border: #e0e4ee;
+  --brand: #4338ca;
+  --brand-strong: #3730a3;
+  --brand-soft: #eef0ff;
+  --phy: #2563eb;
+  --chem: #0f8a7e;
+  --math: #c2620a;
+  --good: #15803d;   --good-soft: #ecfdf3;
+  --ok: #0e7490;     --ok-soft: #ecfeff;
+  --warn: #b45309;   --warn-soft: #fff7e8;
+  --danger: #b91c1c; --danger-soft: #fef2f2;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 8px 24px rgba(16, 24, 40, .06);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1120;
+    --surface: #161a2d;
+    --surface-2: #1d2238;
+    --text: #e7e9f3;
+    --muted: #a2aac0;
+    --border: #2a3050;
+    --brand: #8d94ff;
+    --brand-strong: #a9aeff;
+    --brand-soft: #22274a;
+    --phy: #60a5fa;
+    --chem: #2dd4bf;
+    --math: #fbbf24;
+    --good: #4ade80;   --good-soft: #12261b;
+    --ok: #22d3ee;     --ok-soft: #0f2a30;
+    --warn: #fbbf24;   --warn-soft: #2a2211;
+    --danger: #f87171; --danger-soft: #2d1517;
+    --shadow: none;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+a { color: var(--brand); text-underline-offset: 2px; }
+a:hover { color: var(--brand-strong); }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+.wrap { width: min(100% - 2rem, 960px); margin-inline: auto; }
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--brand); color: #fff; padding: .5rem 1rem; z-index: 10; border-radius: 0 0 8px 0;
+}
+.skip:focus { left: 0; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Site header (same markup on every page) */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+.topbar-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .35rem 1.25rem; padding: .7rem 0;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-weight: 800; font-size: 1.08rem; letter-spacing: -.01em;
+  color: var(--text); text-decoration: none;
+}
+.brand:hover { color: var(--text); }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.topbar .wrap { width: min(100% - 2rem, 1120px); }
+.topnav {
+  display: flex; gap: .2rem; margin-inline: -.6rem; min-width: 0;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  background:
+    linear-gradient(to right, var(--surface) 40%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 40%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(90, 100, 130, .3), transparent) left / .8rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(90, 100, 130, .3), transparent) right / .8rem 100% no-repeat scroll;
+}
+.topnav::-webkit-scrollbar { display: none; }
+.topnav a {
+  padding: .4rem .6rem; border-radius: 8px; white-space: nowrap;
+  font-size: .92rem; font-weight: 600; color: var(--muted); text-decoration: none;
+}
+.topnav a:hover, .topnav a[aria-current="page"] { color: var(--brand-strong); background: var(--brand-soft); }
+@media (min-width: 1000px) {
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(10px); backdrop-filter: saturate(180%) blur(10px);
+  }
+  .topnav { margin-inline: 0 -.6rem; background: none; }
+  html { scroll-padding-top: 4.5rem; }
+}
+@media (max-width: 420px) {
+  .hide-xs { display: none; }
+  .topnav a { padding: .4rem .45rem; font-size: .875rem; }
+  .topnav { margin-inline: -.45rem; }
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--brand-soft), var(--bg) 70%);
+  border-bottom: 1px solid var(--border);
+  padding: 2.25rem 0 2rem;
+}
+.eyebrow {
+  display: inline-flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .9rem; padding: 0; list-style: none;
+}
+.eyebrow li {
+  font-size: .78rem; font-weight: 600; letter-spacing: .02em;
+  color: var(--brand-strong); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px; padding: .2rem .65rem;
+}
+h1 {
+  font-size: clamp(1.6rem, 4.2vw, 2.35rem); line-height: 1.2; margin: 0 0 .6rem; letter-spacing: -.01em;
+}
+.lede { margin: 0; color: var(--muted); max-width: 62ch; font-size: 1.05rem; }
+
+main { padding: 1.75rem 0 2.5rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+@media (min-width: 640px) { .card { padding: 1.75rem; } }
+
+h2 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 .75rem; }
+h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+
+/* Calculator form */
+.formula {
+  margin: 0 0 1.25rem; color: var(--muted); font-size: .92rem;
+}
+.formula strong { color: var(--text); }
+.subjects {
+  display: grid; gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 680px) { .subjects { grid-template-columns: repeat(3, 1fr); } }
+fieldset.subject {
+  --accent: var(--brand);
+  margin: 0; min-width: 0;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: .9rem 1rem 1rem;
+  background: var(--surface-2);
+}
+fieldset.subject.phy  { --accent: var(--phy); }
+fieldset.subject.chem { --accent: var(--chem); }
+fieldset.subject.math { --accent: var(--math); }
+fieldset.subject legend {
+  float: left; width: 100%; padding: 0; margin-bottom: .65rem;
+  font-weight: 700; font-size: 1.02rem;
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+}
+fieldset.subject legend + * { clear: both; }
+.dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; background: var(--accent); margin-right: .45rem; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.field label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: .25rem; }
+.field input {
+  width: 100%; height: 3rem; padding: 0 .75rem;
+  font: inherit; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--text); background: var(--surface);
+  border: 1.5px solid var(--border); border-radius: 10px;
+  -moz-appearance: textfield; appearance: textfield;
+}
+.field input::-webkit-outer-spin-button,
+.field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field input[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-soft); }
+.subject-live { margin: .65rem 0 0; font-size: .88rem; color: var(--muted); min-height: 1.4em; font-variant-numeric: tabular-nums; }
+.subject-live b { color: var(--text); }
+.field-error { margin: .35rem 0 0; font-size: .85rem; font-weight: 600; color: var(--danger); min-height: 0; }
+.field-error:empty { display: none; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; align-items: center; }
+.btn {
+  font: inherit; font-weight: 600; font-size: .95rem;
+  height: 2.75rem; padding: 0 1.2rem; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid var(--brand); background: var(--brand); color: #fff;
+}
+.btn:hover { background: var(--brand-strong); border-color: var(--brand-strong); }
+.btn-secondary { background: transparent; color: var(--brand); }
+.btn-secondary:hover { background: var(--brand-soft); color: var(--brand-strong); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 0 .5rem; }
+.btn-ghost:hover { background: transparent; border-color: transparent; color: var(--brand); }
+@media (prefers-color-scheme: dark) { .btn { color: #0e1120; } .btn-secondary { color: var(--brand); } .btn-ghost { color: var(--muted); } }
+.privacy { margin: 0; font-size: .82rem; color: var(--muted); }
+
+/* Results */
+.results { margin-top: 1.5rem; }
+.score-hero {
+  display: grid; gap: 1rem; align-items: center;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) { .score-hero { grid-template-columns: auto 1fr; gap: 1.75rem; } }
+.score-label { font-size: .85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0; }
+.score-num { margin: 0; font-size: clamp(2.6rem, 9vw, 3.5rem); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.score-num small { font-size: 1.1rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.meter { height: .75rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.meter > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand), var(--phy)); border-radius: inherit; transition: width .35s ease; }
+.meter-caption { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); margin-top: .3rem; font-variant-numeric: tabular-nums; }
+
+.stats {
+  display: grid; gap: .75rem; margin: 1.5rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: .8rem .95rem; }
+.stat dt { font-size: .8rem; font-weight: 600; color: var(--muted); }
+.stat dd { margin: .15rem 0 0; font-size: 1.5rem; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.stat dd.neg { color: var(--danger); }
+.stat .hint { display: block; font-size: .75rem; font-weight: 500; color: var(--muted); }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .93rem; }
+th, td { padding: .65rem .8rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--surface-2); }
+tbody tr:last-child td { border-bottom: 1px solid var(--border); }
+tfoot td { font-weight: 700; border-bottom: 0; }
+.subj-name { display: inline-flex; align-items: center; font-weight: 600; }
+.subj-name .dot { margin-right: .5rem; }
+tr.phy  { --accent: var(--phy); }
+tr.chem { --accent: var(--chem); }
+tr.math { --accent: var(--math); }
+/* On narrow screens the inputs above already show correct/incorrect, so keep the table to what fits. */
+@media (max-width: 520px) {
+  .breakdown th:nth-child(2), .breakdown td:nth-child(2),
+  .breakdown th:nth-child(3), .breakdown td:nth-child(3),
+  .breakdown th:nth-child(4), .breakdown td:nth-child(4) { display: none; }
+  .breakdown th, .breakdown td { padding: .6rem .55rem; }
+  .breakdown { font-size: .88rem; }
+  .stat dd { font-size: 1.3rem; }
+}
+.mini-bar { display: block; width: 4.5rem; height: .3rem; margin: .25rem 0 0 auto; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.mini-bar > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s ease; }
+
+.insight {
+  --tone: var(--brand); --tone-soft: var(--brand-soft);
+  margin-top: 1.5rem; padding: 1rem 1.15rem;
+  border: 1px solid var(--border); border-left: 5px solid var(--tone);
+  background: var(--tone-soft); border-radius: 12px;
+}
+.insight[data-level="good"]   { --tone: var(--good);   --tone-soft: var(--good-soft); }
+.insight[data-level="ok"]     { --tone: var(--ok);     --tone-soft: var(--ok-soft); }
+.insight[data-level="warn"]   { --tone: var(--warn);   --tone-soft: var(--warn-soft); }
+.insight[data-level="danger"] { --tone: var(--danger); --tone-soft: var(--danger-soft); }
+.insight-tag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--tone); margin: 0 0 .15rem; }
+.insight h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
+.insight ul { margin: 0; padding-left: 1.15rem; }
+.insight li { margin: .25rem 0; }
+
+/* Guide */
+.guide { margin-top: 2rem; }
+.guide h2 { margin-top: 1.75rem; }
+.guide h2:first-child { margin-top: 0; }
+.guide p { margin: 0 0 1rem; max-width: 72ch; }
+.pattern { margin: .25rem 0 1rem; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.pattern table { font-size: .95rem; }
+.pattern th, .pattern td { text-align: left; white-space: normal; }
+.pattern th { width: 42%; font-weight: 600; color: var(--muted); background: var(--surface-2); }
+.pattern tr:last-child th, .pattern tr:last-child td { border-bottom: 0; }
+.note { font-size: .88rem; color: var(--muted); }
+.tips { padding-left: 1.2rem; margin: 0; max-width: 72ch; }
+.tips li { margin: .5rem 0; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2rem; font-size: .9rem; color: var(--muted); }
+.site-footer p { margin: .25rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .meter > span, .mini-bar > span { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to calculator</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4338ca"/><rect x="7" y="17" width="4" height="8" rx="1" fill="#fff"/><rect x="14" y="12" width="4" height="13" rx="1" fill="#fff"/><rect x="21" y="7" width="4" height="18" rx="1" fill="#fff"/></svg>
+      <span>JEE NEET Archive</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="/" aria-current="page"><span class="hide-xs">Score </span>Analyzer</a>
+      <a href="/#pattern-title">Exam Pattern</a>
+      <a href="/#negative-marking-tips">Negative Marking Tips</a>
+      <a href="/mathongo-alternative-for-jee-main/">MathonGo Alternative</a>
+      <a href="https://bestjeemaintestseries.com">Test Series Reviews</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <ul class="eyebrow" aria-label="Tool features">
+      <li>Free</li>
+      <li>No sign-up</li>
+      <li>NTA marking: +4 / &minus;1</li>
+    </ul>
+    <h1>JEE Main 2027 Mock Test Score &amp; Accuracy Analyzer</h1>
+    <p class="lede">Enter your correct and incorrect answers for Physics, Chemistry and Mathematics. You get your score out of 300, accuracy, marks lost to negative marking and a quick read on what to fix before the next mock.</p>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+
+    <section id="calculator" class="card" aria-labelledby="calc-title">
+      <h2 id="calc-title">Enter your mock test result</h2>
+      <p class="formula">25 questions per subject. Score = <strong>4 &times; correct &minus; 1 &times; incorrect</strong>. Unattempted questions score 0.</p>
+
+      <noscript>
+        <p class="field-error">This calculator needs JavaScript. To work it out by hand: score = 4 &times; correct &minus; incorrect, and accuracy = correct &divide; (correct + incorrect) &times; 100.</p>
+      </noscript>
+
+      <form id="analyzer" novalidate autocomplete="off">
+        <div class="subjects">
+
+          <fieldset class="subject phy">
+            <legend><span><span class="dot" aria-hidden="true"></span>Physics</span></legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="phy-correct">Correct</label>
+                <input id="phy-correct" name="phy-correct" type="number" inputmode="numeric" min="0" max="25" step="1" placeholder="0" aria-describedby="phy-error phy-live">
+              </div>
+              <div class="field">
+                <label for="phy-incorrect">Incorrect</label>
+                <input id="phy-incorrect" name="phy-incorrect" type="number" inputmode="numeric" min="0" max="25" step="1" placeholder="0" aria-describedby="phy-error phy-live">
+              </div>
+            </div>
+            <p class="field-error" id="phy-error"></p>
+            <p class="subject-live" id="phy-live"></p>
+          </fieldset>
+
+          <fieldset class="subject chem">
+            <legend><span><span class="dot" aria-hidden="true"></span>Chemistry</span></legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="chem-correct">Correct</label>
+                <input id="chem-correct" name="chem-correct" type="number" inputmode="numeric" min="0" max="25" step="1" placeholder="0" aria-describedby="chem-error chem-live">
+              </div>
+              <div class="field">
+                <label for="chem-incorrect">Incorrect</label>
+                <input id="chem-incorrect" name="chem-incorrect" type="number" inputmode="numeric" min="0" max="25" step="1" placeholder="0" aria-describedby="chem-error chem-live">
+              </div>
+            </div>
+            <p class="field-error" id="chem-error"></p>
+            <p class="subject-live" id="chem-live"></p>
+          </fieldset>
+
+          <fieldset class="subject math">
+            <legend><span><span class="dot" aria-hidden="true"></span>Mathematics</span></legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="math-correct">Correct</label>
+                <input id="math-correct" name="math-correct" type="number" inputmode="numeric" min="0" max="25" step="1" placeholder="0" aria-describedby="math-error math-live">
+              </div>
+              <div class="field">
+                <label for="math-incorrect">Incorrect</label>
+                <input id="math-incorrect" name="math-incorrect" type="number" inputmode="numeric" min="0" max="25" step="1" placeholder="0" aria-describedby="math-error math-live">
+              </div>
+            </div>
+            <p class="field-error" id="math-error"></p>
+            <p class="subject-live" id="math-live"></p>
+          </fieldset>
+
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="reset-btn">Reset</button>
+          <button type="button" class="btn btn-ghost" id="sample-btn">Try sample data</button>
+          <p class="privacy">Results update as you type. Your numbers stay in your browser.</p>
+        </div>
+      </form>
+
+      <div class="results" id="results">
+        <h2 class="sr-only">Your results</h2>
+        <div class="score-hero">
+          <div>
+            <p class="score-label">Total score</p>
+            <p class="score-num"><span id="total-score">0</span> <small>/ 300</small></p>
+          </div>
+          <div>
+            <div class="meter" role="img" id="score-meter" aria-label="Score meter: 0 of 300"><span id="score-bar"></span></div>
+            <div class="meter-caption" aria-hidden="true"><span>0</span><span>150</span><span>300</span></div>
+          </div>
+        </div>
+
+        <dl class="stats">
+          <div class="stat">
+            <dt>Overall accuracy</dt>
+            <dd id="stat-accuracy">&ndash;</dd>
+          </div>
+          <div class="stat">
+            <dt>Marks lost to negatives</dt>
+            <dd id="stat-negative">0</dd>
+          </div>
+          <div class="stat">
+            <dt>Questions attempted</dt>
+            <dd id="stat-attempted">0 <span class="hint">of 75</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Score if every error were fixed</dt>
+            <dd id="stat-potential">0</dd>
+          </div>
+        </dl>
+
+        <h3>Subject-wise breakdown</h3>
+        <div class="table-wrap">
+          <table class="breakdown">
+            <caption class="sr-only">Subject-wise correct, incorrect, unattempted, accuracy and score</caption>
+            <thead>
+              <tr>
+                <th scope="col">Subject</th>
+                <th scope="col">Correct</th>
+                <th scope="col">Incorrect</th>
+                <th scope="col">Left</th>
+                <th scope="col">Accuracy</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody id="subject-rows"></tbody>
+            <tfoot>
+              <tr>
+                <td>Total</td>
+                <td id="tot-correct">0</td>
+                <td id="tot-wrong">0</td>
+                <td id="tot-left">75</td>
+                <td id="tot-acc">&ndash;</td>
+                <td id="tot-score">0 / 300</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="insight" id="insight" data-level="neutral">
+          <p class="insight-tag" id="insight-tag">Performance insight</p>
+          <h3 id="insight-title">Waiting for your numbers</h3>
+          <ul id="insight-points"></ul>
+        </div>
+
+        <p class="sr-only" id="sr-summary" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <article class="card guide" aria-labelledby="pattern-title">
+      <h2 id="pattern-title">JEE Main 2027 exam pattern at a glance</h2>
+      <p>JEE Main 2027 Paper 1 (B.E./B.Tech) is a three-hour, computer-based test with 75 questions, 25 each from Physics, Chemistry and Mathematics, for a maximum of 300 marks. Every subject has 20 multiple-choice questions and 5 numerical-value questions, with no optional section. A correct answer earns +4, a wrong answer costs &minus;1 and an unattempted question scores 0. The penalty applies to numerical answers as well.</p>
+
+      <div class="pattern">
+        <table>
+          <caption class="sr-only">JEE Main 2027 exam pattern summary</caption>
+          <tbody>
+            <tr><th scope="row">Total questions</th><td>75 (25 per subject)</td></tr>
+            <tr><th scope="row">Maximum marks</th><td>300</td></tr>
+            <tr><th scope="row">Duration</th><td>3 hours</td></tr>
+            <tr><th scope="row">Marking scheme</th><td>+4 correct, &minus;1 incorrect, 0 unattempted</td></tr>
+            <tr><th scope="row">Session 1</th><td>January 20&ndash;28, 2027</td></tr>
+            <tr><th scope="row">Session 2</th><td>April 2&ndash;7, 2027</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Schedules can change, so confirm dates on the official NTA website, <a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener">jeemain.nta.nic.in</a>, before you plan around them.</p>
+
+      <h2 id="analysis-guide">How to analyse a mock test with this tool</h2>
+      <p>Enter the correct and incorrect counts from your result sheet right after each mock, and track accuracy alongside the total. Two students can both score 160: one with 44 correct and 16 wrong (73% accuracy), the other with 42 correct and 8 wrong (84%). The second is better placed, with 25 questions still unattempted and fewer errors to fix.</p>
+      <p>The analysis is only as good as the papers you practise on. If you are still choosing where to take your mocks, the reviews and comparisons at <a href="https://bestjeemaintestseries.com">Best JEE Main Test Series</a> can help you pick one whose difficulty and question style match the NTA paper. If price is the deciding factor, the <a href="/mathongo-alternative-for-jee-main/">MathonGo alternative for JEE Main</a> guide compares test counts, support and cost.</p>
+
+      <h2 id="negative-marking-tips">Tips to reduce negative marking in mock tests</h2>
+      <ul class="tips">
+        <li><strong>Eliminate before you guess.</strong> Once you rule out two options, an MCQ attempt is worth about +1.5 marks on average. A blind guess on a numerical-value question almost always costs a mark.</li>
+        <li><strong>Label every wrong answer.</strong> Tag each one as a concept gap, calculation slip, misread question or guess. Silly errors are the cheapest marks to win back.</li>
+        <li><strong>Work in two rounds.</strong> Clear the questions you are sure of first, then return to the doubtful ones. Avoid rushed attempts in the final few minutes.</li>
+        <li><strong>Keep an error log.</strong> Re-solve your wrong questions three to seven days later without looking at the solution.</li>
+        <li><strong>Fix accuracy before speed.</strong> Aim for 80% accuracy or higher in each subject before you push for more attempts.</li>
+      </ul>
+    </article>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>More mock test strategies and guides at <a href="https://bestjeemaintestseries.com">Best JEE Main Test Series</a></p>
+    <p>Independent free tool. Not affiliated with the National Testing Agency (NTA).</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var PER_SUBJECT = 25;
+  var TOTAL_Q = 75;
+  var MAX_MARKS = 300;
+  var PLUS = 4;
+  var MINUS = 1;
+  var SUBJECTS = [
+    { key: 'phy',  name: 'Physics' },
+    { key: 'chem', name: 'Chemistry' },
+    { key: 'math', name: 'Mathematics' }
+  ];
+  var SAMPLE = { phy: [16, 6], chem: [19, 3], math: [11, 9] };
+  var MINUS_SIGN = '\u2212';
+  var DASH = '\u2013';
+
+  function $(id) { return document.getElementById(id); }
+
+  var form = $('analyzer');
+  var rowsEl = $('subject-rows');
+  var srTimer = null;
+
+  // Build subject rows once; later updates only touch text and widths.
+  SUBJECTS.forEach(function (s) {
+    var tr = document.createElement('tr');
+    tr.className = s.key;
+    tr.innerHTML =
+      '<td><span class="subj-name"><span class="dot" aria-hidden="true"></span>' + s.name + '</span></td>' +
+      '<td data-f="correct">0</td>' +
+      '<td data-f="wrong">0</td>' +
+      '<td data-f="left">25</td>' +
+      '<td data-f="acc">' + DASH + '</td>' +
+      '<td><span data-f="score">0 / 100</span><span class="mini-bar" aria-hidden="true"><span data-f="bar"></span></span></td>';
+    rowsEl.appendChild(tr);
+    s.row = tr;
+  });
+
+  function cell(row, f) { return row.querySelector('[data-f="' + f + '"]'); }
+
+  function fmtPct(x) {
+    var r = Math.round(x * 10) / 10;
+    return (r % 1 === 0 ? r.toFixed(0) : r.toFixed(1)) + '%';
+  }
+
+  function fmtSigned(n) {
+    return n < 0 ? MINUS_SIGN + Math.abs(n) : String(n);
+  }
+
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+  // Returns an integer 0..25, or NaN when the field holds anything else.
+  function readField(input) {
+    if (input.validity && input.validity.badInput) return NaN;
+    var raw = input.value.trim();
+    if (raw === '') return 0;
+    var n = Number(raw);
+    return Number.isInteger(n) && n >= 0 && n <= PER_SUBJECT ? n : NaN;
+  }
+
+  function readSubject(s) {
+    var cIn = $(s.key + '-correct');
+    var wIn = $(s.key + '-incorrect');
+    var c = readField(cIn);
+    var w = readField(wIn);
+    var cBad = isNaN(c);
+    var wBad = isNaN(w);
+    var err = '';
+
+    if (cBad || wBad) {
+      err = 'Enter whole numbers from 0 to 25.';
+    } else if (c + w > PER_SUBJECT) {
+      err = 'Correct + incorrect can\u2019t be more than 25.';
+      cBad = wBad = true;
+    }
+    cIn.setAttribute('aria-invalid', cBad ? 'true' : 'false');
+    wIn.setAttribute('aria-invalid', wBad ? 'true' : 'false');
+    $(s.key + '-error').textContent = err;
+
+    if (err) return { key: s.key, name: s.name, row: s.row, valid: false };
+
+    var attempted = c + w;
+    return {
+      key: s.key, name: s.name, row: s.row, valid: true,
+      correct: c, wrong: w, attempted: attempted,
+      left: PER_SUBJECT - attempted,
+      score: PLUS * c - MINUS * w,
+      accuracy: attempted ? (c / attempted) * 100 : null
+    };
+  }
+
+  function renderSubject(d) {
+    var live = $(d.key + '-live');
+    var row = d.row;
+    if (!d.valid) {
+      live.textContent = '';
+      ['correct', 'wrong', 'left', 'acc'].forEach(function (f) { cell(row, f).textContent = DASH; });
+      cell(row, 'score').textContent = DASH;
+      cell(row, 'bar').style.width = '0';
+      return;
+    }
+    live.innerHTML = 'Score <b>' + fmtSigned(d.score) + '</b> / 100 &middot; ' +
+      plural(d.left, 'question', 'questions') + ' left';
+    cell(row, 'correct').textContent = d.correct;
+    cell(row, 'wrong').textContent = d.wrong;
+    cell(row, 'left').textContent = d.left;
+    cell(row, 'acc').textContent = d.accuracy === null ? DASH : fmtPct(d.accuracy);
+    cell(row, 'score').textContent = fmtSigned(d.score) + ' / 100';
+    cell(row, 'bar').style.width = (Math.max(0, d.score) / (PER_SUBJECT * PLUS) * 100) + '%';
+  }
+
+  function totals(list) {
+    var t = { correct: 0, wrong: 0, score: 0 };
+    list.forEach(function (d) { t.correct += d.correct; t.wrong += d.wrong; t.score += d.score; });
+    t.attempted = t.correct + t.wrong;
+    t.left = TOTAL_Q - t.attempted;
+    t.accuracy = t.attempted ? (t.correct / t.attempted) * 100 : null;
+    t.potential = t.score + t.wrong * (PLUS + MINUS);
+    return t;
+  }
+
+  function buildInsight(list, t) {
+    if (t.attempted === 0) {
+      return {
+        level: 'neutral', tag: 'Performance insight', title: 'Waiting for your numbers',
+        points: ['Enter correct and incorrect answers for at least one subject to see your score, accuracy and a personalised insight.']
+      };
+    }
+
+    var acc = t.accuracy;
+    var accTxt = fmtPct(acc);
+    var fixHalf = Math.ceil(t.wrong / 2) * (PLUS + MINUS);
+    var res = { points: [] };
+    var p = res.points;
+
+    if (acc < 60) {
+      res.level = 'danger'; res.tag = 'Accuracy alert';
+      res.title = 'Very high negative marking';
+      p.push('Only ' + accTxt + ' of your attempts were correct. Your ' + plural(t.wrong, 'wrong answer', 'wrong answers') +
+        ' cost ' + plural(t.wrong * MINUS, 'mark', 'marks') + ' directly, plus the ' + (t.wrong * PLUS) +
+        ' marks those questions could have earned.');
+      p.push('Attempt fewer but surer questions in the next mock. Fixing half of these errors would add about ' +
+        fixHalf + ' marks, taking you to ' + fmtSigned(t.score + fixHalf) + '.');
+    } else if (acc < 75) {
+      res.level = 'warn'; res.tag = 'Needs attention';
+      res.title = 'High negative marking: accuracy below 75%';
+      p.push('Your accuracy is ' + accTxt + ', so roughly 1 in ' + Math.round(t.attempted / t.wrong) +
+        ' attempts went wrong. That took ' + plural(t.wrong * MINUS, 'mark', 'marks') + ' off your score.');
+      p.push('Turning half of those errors into correct answers would add about ' + fixHalf +
+        ' marks, taking you to ' + fmtSigned(t.score + fixHalf) + '.');
+    } else if (acc < 90) {
+      res.level = 'ok'; res.tag = 'On track';
+      res.title = 'Good accuracy, with room to tighten';
+      p.push(accTxt + ' accuracy is a solid base. You still lost ' + plural(t.wrong * MINUS, 'mark', 'marks') + ' to negative marking.');
+      p.push('Label each wrong answer as a concept gap or a silly mistake. Silly mistakes are the quickest marks to recover.');
+    } else {
+      res.level = 'good'; res.tag = 'Strong';
+      res.title = 'Excellent accuracy';
+      p.push(t.wrong === 0
+        ? accTxt + ' accuracy: you lost no marks to negative marking.'
+        : accTxt + ' accuracy means negative marking cost you only ' + plural(t.wrong * MINUS, 'mark', 'marks') + '.');
+      if (t.attempted < 60) {
+        p.push('You attempted ' + t.attempted + ' of 75. At this accuracy you can push for more attempts, but add them a few at a time so accuracy holds.');
+      } else if (t.left > 0) {
+        p.push('Keep this accuracy while you build speed for the remaining ' + plural(t.left, 'question', 'questions') + '.');
+      } else {
+        p.push('You attempted every question. Keep practising full-length papers under timed conditions to hold this level.');
+      }
+    }
+
+    // Subject-level observations (only subjects with enough attempts to judge).
+    var judged = list.filter(function (d) { return d.attempted >= 5; });
+    if (judged.length) {
+      var weakest = judged.reduce(function (a, b) { return b.accuracy < a.accuracy ? b : a; });
+      var strongest = judged.reduce(function (a, b) { return b.accuracy > a.accuracy ? b : a; });
+      var allEqual = judged.length > 1 && strongest.accuracy === weakest.accuracy;
+      if (weakest.accuracy < 75 && !allEqual) {
+        p.push(weakest.name + ' needs the most attention: ' + fmtPct(weakest.accuracy) + ' accuracy and ' +
+          MINUS_SIGN + (weakest.wrong * MINUS) + ' from negative marking. Review its wrong answers first.');
+      } else if (judged.length > 1 && strongest.accuracy - weakest.accuracy >= 10) {
+        p.push('Your accuracy is highest in ' + strongest.name + ' (' + fmtPct(strongest.accuracy) +
+          ') and lowest in ' + weakest.name + ' (' + fmtPct(weakest.accuracy) + ').');
+      }
+    }
+
+    var skipped = list.filter(function (d) { return d.attempted === 0; });
+    if (skipped.length && skipped.length < list.length) {
+      p.push('You left ' + skipped.map(function (d) { return d.name; }).join(' and ') +
+        ' completely unattempted. Even a few easy questions there are worth 4 marks each.');
+    }
+
+    res.points = p.slice(0, 4);
+    return res;
+  }
+
+  function renderInsight(ins) {
+    var box = $('insight');
+    box.setAttribute('data-level', ins.level);
+    $('insight-tag').textContent = ins.tag;
+    $('insight-title').textContent = ins.title;
+    var ul = $('insight-points');
+    ul.textContent = '';
+    ins.points.forEach(function (txt) {
+      var li = document.createElement('li');
+      li.textContent = txt;
+      ul.appendChild(li);
+    });
+  }
+
+  function announce(text) {
+    clearTimeout(srTimer);
+    srTimer = setTimeout(function () { $('sr-summary').textContent = text; }, 700);
+  }
+
+  function update() {
+    var list = SUBJECTS.map(readSubject);
+    list.forEach(renderSubject);
+
+    var invalid = list.filter(function (d) { return !d.valid; });
+    if (invalid.length) {
+      $('total-score').textContent = DASH;
+      $('score-bar').style.width = '0';
+      $('score-meter').setAttribute('aria-label', 'Score meter: waiting for valid input');
+      $('stat-accuracy').textContent = DASH;
+      $('stat-negative').textContent = DASH;
+      $('stat-negative').classList.remove('neg');
+      $('stat-attempted').innerHTML = DASH;
+      $('stat-potential').textContent = DASH;
+      ['tot-correct', 'tot-wrong', 'tot-left', 'tot-acc', 'tot-score'].forEach(function (id) { $(id).textContent = DASH; });
+      renderInsight({
+        level: 'warn', tag: 'Check your inputs', title: 'Some numbers need fixing',
+        points: ['Fix the highlighted fields in ' + invalid.map(function (d) { return d.name; }).join(' and ') +
+          '. Use whole numbers from 0 to 25, and keep correct + incorrect at 25 or less per subject.']
+      });
+      announce('Check your inputs in ' + invalid.map(function (d) { return d.name; }).join(' and ') + '.');
+      return;
+    }
+
+    var t = totals(list);
+    $('total-score').textContent = fmtSigned(t.score);
+    $('score-bar').style.width = (Math.max(0, t.score) / MAX_MARKS * 100) + '%';
+    $('score-meter').setAttribute('aria-label', 'Score meter: ' + t.score + ' of 300');
+    $('stat-accuracy').textContent = t.accuracy === null ? DASH : fmtPct(t.accuracy);
+    $('stat-negative').textContent = t.wrong ? MINUS_SIGN + (t.wrong * MINUS) : '0';
+    $('stat-negative').classList.toggle('neg', t.wrong > 0);
+    $('stat-attempted').innerHTML = t.attempted + ' <span class="hint">of 75 &middot; ' + t.left + ' left</span>';
+    $('stat-potential').textContent = fmtSigned(t.potential);
+
+    $('tot-correct').textContent = t.correct;
+    $('tot-wrong').textContent = t.wrong;
+    $('tot-left').textContent = t.left;
+    $('tot-acc').textContent = t.accuracy === null ? DASH : fmtPct(t.accuracy);
+    $('tot-score').textContent = fmtSigned(t.score) + ' / 300';
+
+    var ins = buildInsight(list, t);
+    renderInsight(ins);
+
+    if (t.attempted) {
+      announce('Total score ' + t.score + ' out of 300. Accuracy ' + fmtPct(t.accuracy) + '. ' + ins.title + '.');
+    }
+  }
+
+  form.addEventListener('input', update);
+  form.addEventListener('submit', function (e) { e.preventDefault(); update(); });
+
+  $('reset-btn').addEventListener('click', function () {
+    form.querySelectorAll('input').forEach(function (i) { i.value = ''; });
+    update();
+    $('sr-summary').textContent = 'All fields cleared.';
+    $('phy-correct').focus();
+  });
+
+  $('sample-btn').addEventListener('click', function () {
+    SUBJECTS.forEach(function (s) {
+      $(s.key + '-correct').value = SAMPLE[s.key][0];
+      $(s.key + '-incorrect').value = SAMPLE[s.key][1];
+    });
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
